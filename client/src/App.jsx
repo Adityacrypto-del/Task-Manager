@@ -11,7 +11,11 @@ function App() {
   const fetchTasks = async () => {
     try {
       const res = await api.get('/tasks')
-      setTasks(res.data)
+      if (Array.isArray(res.data)) {
+        setTasks(res.data)
+      } else {
+        console.error("Unexpected API response:", res.data)
+      }
     } catch (err) {
       console.error(err)
     }
